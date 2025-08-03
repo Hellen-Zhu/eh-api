@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: eh-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/autotest
+    username: admin
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:mappers/*.xml
+#
+#logging:
+#  level:
+#    # 将 Spring 框架的日志级别设为 DEBUG
+#    org.springframework: DEBUG
+#    # 将 MyBatis 的日志级别也设为 DEBUG
+#    org.mybatis: DEBUG
+#    # 您自己项目的包
+#    com.api.ehapi: DEBUG

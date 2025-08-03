@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 命名空间必须指向我们创建的统一 Mapper 接口 -->
+<mapper namespace="com.api.ehapi.mapper.DBMapper">
+
+    <!-- ===================================================================== -->
+    <!-- ======================= AutoCase 表的 SQL 语句 ======================= -->
+    <!-- ===================================================================== -->
+    <select id="findCasesByCondition" resultType="com.api.ehapi.model.AutoCase">
+        SELECT * FROM auto_case
+        <if test="condition != null and condition != ''">
+            WHERE ${condition}
+        </if>
+    </select>
+
+
+    <!-- ====================================================================== -->
+    <!-- ======================= AutoEndpoint 表的 SQL 语句 ===================== -->
+    <!-- ====================================================================== -->
+    <select id="findAllEndpoints" resultType="com.api.ehapi.model.AutoEndpoint">
+        SELECT
+            component,
+            path,
+            method,
+            class_name,
+            service_name
+        FROM
+            auto_endpoint
+    </select>
+
+
+    <!-- ====================================================================== -->
+    <!-- ======================= AutoBaseurl 表的 SQL 语句 ====================== -->
+    <!-- ====================================================================== -->
+    <select id="findBaseurlsByCondition" resultType="com.api.ehapi.model.AutoBaseurl">
+        SELECT
+        service_name,
+        replace(lower(region || env), 'dev', #{dailyrefresh}) as profile_name,
+        base_url
+        FROM
+        auto_baseurl
+        <where>
+            <if test="condition != null and condition != ''">
+                ${condition}
+            </if>
+        </where>
+    </select>
+
+
+    <!-- ====================================================================== -->
+    <!-- =================== AutoSystemVariable 表的 SQL 语句 ================= -->
+    <!-- ====================================================================== -->
+    <select id="findAllSystemVariables" resultType="com.api.ehapi.model.AutoSystemVariable">
+        SELECT * FROM auto_system_variable
+    </select>
+
+    <select id="findVariableValueByKey" resultType="java.lang.String">
+        SELECT value FROM auto_system_variable WHERE config_key = #{configKey}
+    </select>
+
+</mapper>
