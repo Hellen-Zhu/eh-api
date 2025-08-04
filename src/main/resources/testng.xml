@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+  这个套件是整个自动化测试的静态入口。
+  真正的测试内容将由 AlterSuiteListener 动态注入。
+-->
+<suite name="Dynamic-API-Test-Suite">
+
+    <!-- 注册我们的“总导演”，它会在测试开始前修改这个 Suite -->
+    <listeners>
+        <listener class-name="com.api.ehapi.listeners.AlterSuiteListener"/>
+    </listeners>
+
+    <!--
+      我们只需要一个 <test> 标签作为“舞台”。
+      这个舞台上唯一的“演员招募官”就是 TestRunFactory。
+    -->
+    <test name="Dynamic-Test-Execution">
+        <classes>
+            <class name="com.api.ehapi.testcases.TestRunFactory"/>
+        </classes>
+    </test>
+
+</suite>
